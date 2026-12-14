@@ -1,8 +1,21 @@
-export default function TodoPage() {
-    return (
-        <main>
-            <h1>TODO</h1>
-            <p>今後の一覧を作ります</p>
-        </main>
-    );
+import { connection } from "next/server";
+import { getTodos } from "@/server/todos";
+import { AddTodoForm } from "./components/AddTodoForm";
+import { TodoList } from "./components/TodoList";
+
+export default async function TodosPage() {
+  await connection();
+  const todos = await getTodos();
+
+  return (
+    <main>
+      <h1>TODO</h1>
+      <AddTodoForm />
+      {todos.length === 0 ? (
+        <p>登録されているTODOはない。</p>
+      ) : (
+        <TodoList todos={todos} />
+      )}
+    </main>
+  );
 }
